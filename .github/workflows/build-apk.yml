@@ -17,19 +17,36 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build web app
         env:
           VITE_BASE_PATH: /
         run: npm run build
-      - name: Convert website to APK
-        uses: darkshredder/web-to-app-action@c41a5e9beaf7667cfbaf89ed50980ae506aa1683
+      - name: Set up Android build tools
+        uses: actions/setup-java@v4
         with:
-          build-folder-path: dist
-          app-name: PhotoLog
-          output-folder-path: apk
+          distribution: temurin
+          java-version: 21
+      - name: Convert website to APK
+        shell: bash
+        run: |
+          mkdir -p ionic_build_folder/build
+          cp -r dist/* ionic_build_folder/build/
+
+          cd ionic_build_folder
+          npm init -y
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+
+          npx cap init "PhotoLog" "io.ionic.PhotoLog" --web-dir build
+          npx cap add android
+          cd android
+          ./gradlew assembleDebug assembleRelease
+
+          cd ../..
+          mkdir -p apk
+          cp -r ionic_build_folder/android/app/build/outputs/apk/ apk/
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
