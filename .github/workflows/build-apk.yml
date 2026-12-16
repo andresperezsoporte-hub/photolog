@@ -1,0 +1,38 @@
+name: Build PhotoLog APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build web app
+        env:
+          VITE_BASE_PATH: /
+        run: npm run build
+      - name: Convert website to APK
+        uses: darkshredder/web-to-app-action@c41a5e9beaf7667cfbaf89ed50980ae506aa1683
+        with:
+          build-folder-path: dist
+          app-name: PhotoLog
+          output-folder-path: apk
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhotoLog-APK
+          path: apk/**/*.apk
+          if-no-files-found: error
