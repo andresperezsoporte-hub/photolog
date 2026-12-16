@@ -1,0 +1,6 @@
+{
+  "name": "PhotoLog",
+  "description": "Aplicación de relevamiento técnico de campo con captura fotográfica, estampado de coordenadas GPS WGS84, notas en imagen, organización en carpetas por proyecto, paquete ZIP e informes PDF y Word.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

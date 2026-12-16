@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "PhotoLog — Relevamiento Técnico",
+  "short_name": "PhotoLog",
+  "description": "Captura fotográfica técnica de campo con sello GPS WGS84, organización por proyecto e informes PDF/Word.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
